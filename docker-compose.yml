@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:////app/hospital_analytics.db
+      - SECRET_KEY=hospital-analytics-super-secret-key-2026
+    volumes:
+      - ./data:/app/data
+      - ./exports:/app/exports
+    restart: always
